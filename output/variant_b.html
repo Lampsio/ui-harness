@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HookWatch — Delivery Inspector</title>
+  <style>
+    :root {
+      --color-bg: #FBF9F5;
+      --color-surface: #FFFFFF;
+      --color-border: #E7E5E4;
+      --color-ink: #18181B;
+      --color-muted: #71717A;
+      --color-accent: #C2410C;
+      --color-danger: #DC2626;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-panel: 6px;
+      --radius-btn: 4px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 16px;
+    }
+    .app-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel);
+    }
+    .header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .status-summary {
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+    .status-summary strong {
+      color: var(--color-danger);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--radius-btn);
+      padding: 5px 9px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+    }
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel);
+    }
+    .metric-item {
+      padding: 8px 12px;
+      border-right: 1px solid var(--color-border);
+    }
+    .metric-item:last-child { border-right: none; }
+    .metric-label {
+      font-size: 10px;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .metric-val.err { color: var(--color-danger); }
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel);
+    }
+    .panel-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .log-list {
+      list-style: none;
+    }
+    .log-row {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .log-row:last-child { border-bottom: none; }
+    .log-row.selected {
+      background: #faf8f5;
+      border-left: 3px solid var(--color-accent);
+    }
+    .log-row-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .badge-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .badge-code.fail { color: var(--color-danger); }
+    .badge-code.ok { color: var(--color-muted); }
+    .target-url {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-ink);
+      word-break: break-all;
+    }
+    .inspector {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 6px 10px;
+      font-size: 11px;
+    }
+    .kv-key { color: var(--color-muted); }
+    .kv-val { font-family: var(--font-mono); word-break: break-all; }
+    pre {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-ink);
+      background: #faf8f5;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      padding: 8px 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .inspector-actions {
+      display: flex;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    @media (max-width: 760px) {
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+      .metric-item:nth-child(2) { border-right: none; }
+      .split-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-left">
+        <h1>HookWatch</h1>
+        <span class="status-summary">3 deliveries failed in the last hour</span>
+      </div>
+      <div class="header-actions">
+        <button>Test all</button>
+        <button class="primary">+ Add endpoint</button>
+      </div>
+    </header>
+
+    <div class="metrics-bar">
+      <div class="metric-item">
+        <div class="metric-label">Total Sent</div>
+        <div class="metric-val">14,820</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Failed</div>
+        <div class="metric-val err">3</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Avg Latency</div>
+        <div class="metric-val">412ms</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Active Hooks</div>
+        <div class="metric-val">6</div>
+      </div>
+    </div>
+
+    <div class="split-layout">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Delivery Log</span>
+          <span style="color: var(--color-muted); font-weight: normal;">3 recorded</span>
+        </div>
+        <ul class="log-list">
+          <li class="log-row selected">
+            <div class="log-row-meta">
+              <span class="badge-code fail">500 ERR &middot; invoice.paid</span>
+              <span style="color: var(--color-muted); font-family: var(--font-mono);">3/5 retries</span>
+            </div>
+            <div class="target-url">https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver</div>
+          </li>
+          <li class="log-row">
+            <div class="log-row-meta">
+              <span class="badge-code ok">200 OK &middot; user.signup</span>
+              <span style="color: var(--color-muted); font-family: var(--font-mono);">0/5 retries</span>
+            </div>
+            <div class="target-url">https://hooks.novastudio.io/events/customer-created</div>
+          </li>
+          <li class="log-row">
+            <div class="log-row-meta">
+              <span class="badge-code fail">504 TIME &middot; charge.failed</span>
+              <span style="color: var(--color-muted); font-family: var(--font-mono);">5/5 retries</span>
+            </div>
+            <div class="target-url">https://billing.finflow.dev/callbacks/payment-failed-handler</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>Inspector: evt_99182a</span>
+          <span class="badge-code fail">500 ERR</span>
+        </div>
+        <div class="inspector">
+          <div class="kv-grid">
+            <span class="kv-key">Event</span>
+            <span class="kv-val">invoice.paid</span>
+            <span class="kv-key">Target</span>
+            <span class="kv-val">https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver</span>
+            <span class="kv-key">Retries</span>
+            <span class="kv-val">3 of 5</span>
+            <span class="kv-key">Error</span>
+            <span class="kv-val" style="color: var(--color-danger);">ECONNREFUSED 10.0.4.12:8080</span>
+          </div>
+          <pre>{
+  "id": "evt_99182a",
+  "type": "invoice.paid",
+  "endpoint": "https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver",
+  "error": "ECONNREFUSED 10.0.4.12:8080",
+  "attempt": 3
+}</pre>
+          <div class="inspector-actions">
+            <button class="primary">Retry delivery</button>
+            <button>Endpoint logs</button>
+            <button>Disable hook</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

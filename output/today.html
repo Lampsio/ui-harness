@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webhooks &amp; Logs - Messy Today</title>
+  <style>
+    body { margin: 0; background: #e0f2fe; font-family: "Times New Roman", serif; color: #1e293b; }
+    .top { background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899); padding: 18px; color: white; display: flex; justify-content: space-between; align-items: center; }
+    .top b { font-family: Arial, sans-serif; font-size: 22px; letter-spacing: 1px; }
+    .box-warn { margin: 16px; padding: 14px; background: #fef9c3; border: 3px dashed #eab308; font-family: Arial, sans-serif; font-size: 15px; color: #854d0e; }
+    .row-cards { display: flex; gap: 10px; margin: 16px; }
+    .mini { flex: 1; background: #fff; border: 2px solid #93c5fd; padding: 12px; border-radius: 16px; box-shadow: 0 6px 14px rgba(0,0,0,0.18); text-align: center; }
+    .mini span { font-size: 28px; color: #7c3aed; font-weight: bold; display: block; }
+    .panel { margin: 16px; background: #fff; padding: 12px; border: 1px solid #94a3b8; }
+    table { width: 780px; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #3b82f6; color: #fff; }
+    .b-pink { background: #fbcfe8; color: #9d174d; padding: 2px 6px; border-radius: 99px; font-weight: bold; }
+    .b-green { background: #bbf7d0; color: #166534; padding: 2px 6px; border-radius: 99px; font-weight: bold; }
+    .b-blue { background: #bfdbfe; color: #1e40af; padding: 2px 6px; border-radius: 99px; font-weight: bold; }
+    .b-red { background: #fecaca; color: #991b1b; padding: 2px 6px; border-radius: 99px; font-weight: bold; }
+    .btn-ugly { background: #f97316; color: white; border: 2px outset #fff; padding: 4px 8px; cursor: pointer; margin-right: 3px; }
+    pre { background: #0f172a; color: #38bdf8; padding: 14px; width: 740px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <b>HOOKWATCH PRO!! v2.1</b>
+    <div>
+      <button class="btn-ugly">+ ADD ENDPOINT</button>
+      <button class="btn-ugly" style="background:#10b981;">TEST ALL</button>
+    </div>
+  </div>
+
+  <div class="box-warn">
+    OH NO! 3 webhook deliveries FAILED in the last hour! Check your endpoints right now or events might be lost!!
+  </div>
+
+  <div class="row-cards">
+    <div class="mini"><small>Total Sent</small><span>14,820</span></div>
+    <div class="mini"><small>Failed</small><span style="color:red;">3</span></div>
+    <div class="mini"><small>Avg Latency</small><span>412ms</span></div>
+    <div class="mini"><small>Active Hooks</small><span>6</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>Recent Webhook Deliveries (All Endpoints)</h3>
+    <table>
+      <tr><th>Event ID</th><th>Target URL</th><th>Event Type</th><th>HTTP</th><th>Retries</th><th>Actions</th></tr>
+      <tr>
+        <td>evt_99182a</td>
+        <td>https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver</td>
+        <td><span class="b-pink">invoice.paid</span></td>
+        <td><span class="b-red">500 ERR</span></td>
+        <td><span class="b-blue">3/5</span></td>
+        <td><button class="btn-ugly">Retry</button><button class="btn-ugly" style="background:#6366f1;">Logs</button><button class="btn-ugly" style="background:#dc2626;">Disable</button></td>
+      </tr>
+      <tr>
+        <td>evt_99181b</td>
+        <td>https://hooks.novastudio.io/events/customer-created</td>
+        <td><span class="b-blue">user.signup</span></td>
+        <td><span class="b-green">200 OK</span></td>
+        <td><span class="b-blue">0/5</span></td>
+        <td><button class="btn-ugly">Retry</button><button class="btn-ugly" style="background:#6366f1;">Logs</button><button class="btn-ugly" style="background:#dc2626;">Disable</button></td>
+      </tr>
+      <tr>
+        <td>evt_99180c</td>
+        <td>https://billing.finflow.dev/callbacks/payment-failed-handler</td>
+        <td><span class="b-pink">charge.failed</span></td>
+        <td><span class="b-red">504 TIME</span></td>
+        <td><span class="b-blue">5/5</span></td>
+        <td><button class="btn-ugly">Retry</button><button class="btn-ugly" style="background:#6366f1;">Logs</button><button class="btn-ugly" style="background:#dc2626;">Disable</button></td>
+      </tr>
+    </table>
+
+    <h4>Last Failed Payload (evt_99182a)</h4>
+    <pre>{"id":"evt_99182a","type":"invoice.paid","endpoint":"https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver","error":"ECONNREFUSED 10.0.4.12:8080","attempt":3}</pre>
+  </div>
+</body>
+</html>

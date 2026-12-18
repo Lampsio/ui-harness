@@ -1,0 +1,58 @@
+{
+  "started_at": "2026-12-17T17:52:41.434328+00:00",
+  "duration_sec": 937.73,
+  "mode": "full",
+  "model": "gemini-3.8-flash",
+  "attempts": [
+    {
+      "attempt": 0,
+      "variants": [
+        {
+          "name": "today",
+          "status": "BASE",
+          "mobile_overflow_px": 814,
+          "issues": [
+            "Mobile horizontal overflow at 390px (+814px)"
+          ]
+        },
+        {
+          "name": "variant_a",
+          "status": "PASS",
+          "mobile_overflow_px": 0,
+          "issues": [],
+          "similarity_to_today": 0.333,
+          "dom_elements": 66,
+          "styled_boxes": 19
+        },
+        {
+          "name": "variant_b",
+          "status": "PASS",
+          "mobile_overflow_px": 0,
+          "issues": [],
+          "similarity_to_today": 0.0,
+          "dom_elements": 61,
+          "styled_boxes": 11
+        },
+        {
+          "name": "variant_c",
+          "status": "PASS",
+          "mobile_overflow_px": 0,
+          "issues": [],
+          "similarity_to_today": 0.364,
+          "dom_elements": 57,
+          "styled_boxes": 0
+        }
+      ]
+    }
+  ],
+  "token_usage": [
+    {
+      "step": "generate_variants",
+      "input": 2542,
+      "output": 8523,
+      "thinking": 642,
+      "cost_usd": 0.028766
+    }
+  ],
+  "total_cost_usd": 0.028766
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DesignMaxx Harness — LabGrid</title>
+  <style>
+    body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { margin: 0 0 20px; font-size: 13px; color: #4b5563; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .tile { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; }
+    .tile-head { display: flex; justify-content: space-between; align-items: center; }
+    .tile-head a { color: #111827; text-decoration: none; font-size: 15px; }
+    .bet { margin: 6px 0 12px; font-size: 13px; color: #4b5563; min-height: 36px; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+    .tag-pass { background: #dcfce7; color: #166534; }
+    .tag-fail { background: #fee2e2; color: #991b1b; }
+    .tag-baseline { background: #e5e7eb; color: #374151; }
+    .frame-wrap { width: 100%; height: 405px; overflow: hidden; border: 1px solid #e5e7eb; border-radius: 6px; }
+    iframe { width: 1440px; height: 900px; border: 0; transform: scale(0.45); transform-origin: 0 0; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>DesignMaxx Harness — Variant Lab</h1>
+  <p class="sub">Verified in Playwright (1440x900 &amp; 390x844) · Total API tokens: 11,707 (est. $0.0288) | Playwright checks: 0 tokens</p>
+  <div class="grid">
+        <div class="tile">
+          <div class="tile-head">
+            <a href="./today.html" target="_blank"><strong>today</strong></a>
+            <span class="tag tag-baseline">BASELINE</span>
+          </div>
+          <p class="bet">Current baseline UI (today.html).</p>
+          <div class="frame-wrap">
+            <iframe src="./today.html" title="today"></iframe>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile-head">
+            <a href="./variant_a.html" target="_blank"><strong>variant_a</strong></a>
+            <span class="tag tag-pass">PASS</span>
+          </div>
+          <p class="bet">Preserve the top-down dashboard sequence while converting the alert, metric strip, and log table into a strict single-surface tabular layout with restrained failure badges.</p>
+          <div class="frame-wrap">
+            <iframe src="./variant_a.html" title="variant_a"></iframe>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile-head">
+            <a href="./variant_b.html" target="_blank"><strong>variant_b</strong></a>
+            <span class="tag tag-pass">PASS</span>
+          </div>
+          <p class="bet">Split the screen into an interactive master list and a sticky inspector panel so developers can scan failures and diagnose the active payload simultaneously.</p>
+          <div class="frame-wrap">
+            <iframe src="./variant_b.html" title="variant_b"></iframe>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="tile-head">
+            <a href="./variant_c.html" target="_blank"><strong>variant_c</strong></a>
+            <span class="tag tag-pass">PASS</span>
+          </div>
+          <p class="bet">Eliminate panel cards, boxes, and button fills in favour of hairline dividing rules and pure typographic density for a low-noise audit log.</p>
+          <div class="frame-wrap">
+            <iframe src="./variant_c.html" title="variant_c"></iframe>
+          </div>
+        </div></div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "variant_a": "Preserve the top-down dashboard sequence while converting the alert, metric strip, and log table into a strict single-surface tabular layout with restrained failure badges.",
+  "variant_b": "Split the screen into an interactive master list and a sticky inspector panel so developers can scan failures and diagnose the active payload simultaneously.",
+  "variant_c": "Eliminate panel cards, boxes, and button fills in favour of hairline dividing rules and pure typographic density for a low-noise audit log."
+}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HookWatch — Delivery Logs</title>
+  <style>
+    :root {
+      --color-bg: #FBF9F5;
+      --color-surface: #FFFFFF;
+      --color-border: #E7E5E4;
+      --color-ink: #18181B;
+      --color-muted: #71717A;
+      --color-accent: #C2410C;
+      --color-danger: #DC2626;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-panel: 6px;
+      --radius-btn: 4px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-muted);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--radius-btn);
+      padding: 6px 10px;
+      cursor: pointer;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-ink);
+    }
+    button.primary {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+    }
+    .notice-bar {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-danger);
+      border-radius: var(--radius-panel);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--color-ink);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .metric-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel);
+      padding: 10px 12px;
+    }
+    .metric-card dt {
+      font-size: 11px;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .metric-card dd {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .metric-card.fail dd {
+      color: var(--color-danger);
+    }
+    .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-header h2 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--color-border);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-muted);
+      font-weight: 500;
+      background: #faf8f5;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .url-cell {
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+    .status-badge.err {
+      color: var(--color-danger);
+    }
+    .payload-section {
+      padding: 12px 14px;
+      border-top: 1px solid var(--color-border);
+      background: #faf9f6;
+    }
+    .payload-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-muted);
+      margin-bottom: 8px;
+    }
+    pre {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-ink);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      padding: 10px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">
+        <h1>HookWatch</h1>
+        <span>v2.1</span>
+      </div>
+      <div class="actions">
+        <button>Test endpoints</button>
+        <button class="primary">+ Add endpoint</button>
+      </div>
+    </header>
+
+    <div class="notice-bar">
+      3 failed deliveries in the last hour across registered webhooks.
+    </div>
+
+    <dl class="metrics-grid">
+      <div class="metric-card">
+        <dt>Total Sent</dt>
+        <dd>14,820</dd>
+      </div>
+      <div class="metric-card fail">
+        <dt>Failed</dt>
+        <dd>3</dd>
+      </div>
+      <div class="metric-card">
+        <dt>Avg Latency</dt>
+        <dd>412ms</dd>
+      </div>
+      <div class="metric-card">
+        <dt>Active Hooks</dt>
+        <dd>6</dd>
+      </div>
+    </dl>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Recent Webhook Deliveries</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Event ID</th>
+              <th>Endpoint URL</th>
+              <th>Event</th>
+              <th>Status</th>
+              <th>Retries</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">evt_99182a</td>
+              <td class="mono url-cell" title="https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver">https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver</td>
+              <td class="mono">invoice.paid</td>
+              <td><span class="status-badge err">500 ERR</span></td>
+              <td class="mono">3/5</td>
+              <td><button>Retry</button></td>
+            </tr>
+            <tr>
+              <td class="mono">evt_99181b</td>
+              <td class="mono url-cell" title="https://hooks.novastudio.io/events/customer-created">https://hooks.novastudio.io/events/customer-created</td>
+              <td class="mono">user.signup</td>
+              <td><span class="status-badge">200 OK</span></td>
+              <td class="mono">0/5</td>
+              <td><button>Logs</button></td>
+            </tr>
+            <tr>
+              <td class="mono">evt_99180c</td>
+              <td class="mono url-cell" title="https://billing.finflow.dev/callbacks/payment-failed-handler">https://billing.finflow.dev/callbacks/payment-failed-handler</td>
+              <td class="mono">charge.failed</td>
+              <td><span class="status-badge err">504 TIME</span></td>
+              <td class="mono">5/5</td>
+              <td><button>Retry</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="payload-section">
+        <div class="payload-title">Payload Inspection &mdash; evt_99182a</div>
+        <pre>{
+  "id": "evt_99182a",
+  "type": "invoice.paid",
+  "endpoint": "https://api.acme-corp.internal/v2/webhooks/billing/stripe-sync-receiver",
+  "error": "ECONNREFUSED 10.0.4.12:8080",
+  "attempt": 3
+}</pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
